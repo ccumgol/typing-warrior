@@ -42,12 +42,16 @@ Mac App Store(App Store Connect)와 Microsoft Store(Partner Center)에 등록할
 |---|---|---|
 | 개인정보 처리방침 URL | App Store Connect → **앱이 수집하는 개인정보** → 개인정보 처리방침 **편집** | ✅ 홈페이지 주소로 저장함 |
 | 지원 URL · 마케팅 URL (iOS) | 버전 정보 (1.1.0) | 🔒 승인된 버전이라 잠김 → **1.2.0 제출 때** |
-| 지원 URL · 마케팅 URL (macOS) | 버전 정보 (1.1.0) | ⬜ 1.1.0 심사 끝났으므로 이제 고칠 수 있음 → **1.2.0 제출 때 함께** |
+| 지원 URL · 마케팅 URL (macOS) | 버전 정보 (1.1.0) | ✅ 이미 새 주소로 들어가 있음(2026-11-11 확인) |
 | 지원·홈페이지·개인정보 주소 | Microsoft Store (Partner Center) → 제품 업데이트 → **속성** | ✅ 새 주소로 Submission 2 제출함(2026-11-07) — **인증 중** |
 
-> **1.2.0을 제출할 때 잊지 말 것** — 지원 URL을 `https://ccumgol.net/typing-warrior/support/`,
-> 마케팅 URL을 `https://ccumgol.net/typing-warrior` 로 바꿉니다. iOS와 macOS가 **각각 따로** 있습니다.
-> 지금 들어 있는 값은 `github.com/ccumgol/typing-warrior/issues` 와 `https://jesusiswith.us` 입니다.
+> **1.2.0을 제출할 때 잊지 말 것** — **iOS만** 남았습니다. 지원 URL을
+> `https://ccumgol.net/typing-warrior/support/`, 마케팅 URL을 `https://ccumgol.net/typing-warrior`
+> 로 바꿉니다. iOS에 지금 들어 있는 값은 `github.com/ccumgol/typing-warrior/issues` 와
+> `https://jesusiswith.us` 입니다. **macOS는 두 칸 모두 이미 새 주소입니다**(2026-11-11 확인).
+>
+> 두 칸은 플랫폼마다 따로이고, **출시된 버전에서는 `disabled`로 잠깁니다** — 심사가 끝나도
+> 다시 열리지 않습니다. 새 버전(1.2.0)을 만들어야 열립니다.
 >
 > **지원 URL과 마케팅 URL은 버전 정보에 있어 버전이 승인되면 잠깁니다.** 반면 개인정보 처리방침 URL은
 > 버전이 아니라 앱 단위라서 언제든 고칠 수 있고, 고친 값은 다음 버전이 출시될 때 적용됩니다.
