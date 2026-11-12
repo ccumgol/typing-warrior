@@ -1,7 +1,7 @@
 # 앱 스토어 등록 정보
 
 - **Microsoft Store**: 게시됨(2026-11-03) — https://apps.microsoft.com/detail/9N1907XRG6SQ
-- **Mac App Store**: 심사 중(2026-11-01 제출)
+- **Mac App Store**: 1.1.0 제출(2026-11-01) → **게시됨**(2026-11-10 승인) — https://apps.apple.com/app/id6829546475?platform=mac (교육, 9+, 무료, 129.1 MB). 같은 앱 레코드에 iPad와 macOS 두 플랫폼이 함께 있습니다.
 - **iPad(iOS)**: 1.1.0 빌드 1 제출(2026-11-04) → 심사 거절(2026-11-05, Guideline 2.1) → 메모 보강·녹화 링크 추가 후 재제출(2026-11-06) → **게시됨**(2026-11-06) — https://apps.apple.com/app/id6829546475 (iPadOS 16.4 이상, 교육, 9+, 무료). 경위는 아래 [iPad(iOS) 심사 거절 대응](#ipadios-심사-거절-대응-2026-11-05)
 
 - **공식 홈페이지**: https://ccumgol.net/typing-warrior (English: https://ccumgol.net/en/typing-warrior/)
@@ -42,7 +42,7 @@ Mac App Store(App Store Connect)와 Microsoft Store(Partner Center)에 등록할
 |---|---|---|
 | 개인정보 처리방침 URL | App Store Connect → **앱이 수집하는 개인정보** → 개인정보 처리방침 **편집** | ✅ 홈페이지 주소로 저장함 |
 | 지원 URL · 마케팅 URL (iOS) | 버전 정보 (1.1.0) | 🔒 승인된 버전이라 잠김 → **1.2.0 제출 때** |
-| 지원 URL · 마케팅 URL (macOS) | 버전 정보 (1.1.0) | 🔒 심사 중이라 건드리지 않음 → **1.2.0 제출 때** |
+| 지원 URL · 마케팅 URL (macOS) | 버전 정보 (1.1.0) | ⬜ 1.1.0 심사 끝났으므로 이제 고칠 수 있음 → **1.2.0 제출 때 함께** |
 | 지원·홈페이지·개인정보 주소 | Microsoft Store (Partner Center) → 제품 업데이트 → **속성** | ✅ 새 주소로 Submission 2 제출함(2026-11-07) — **인증 중** |
 
 > **1.2.0을 제출할 때 잊지 말 것** — 지원 URL을 `https://ccumgol.net/typing-warrior/support/`,
