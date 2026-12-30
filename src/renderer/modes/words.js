@@ -91,14 +91,19 @@ export function createWordsMode(ctx) {
       extraStats: [{ label: t('words.correct'), value: `${queue.length - missed}/${queue.length}` }],
       actions: [
         { label: t('words.continue'), primary: true, onClick: () => restart() },
-        { label: t('action.close'), onClick: () => restart() },
+        { label: t('action.close'), onClick: () => {} }, // closing leaves the finished round on screen; Enter starts the next one
       ],
     });
   }
 
   function onKeyDown(event) {
-    if (index >= queue.length) return false;
-    if (event.code === 'Space' || event.code === 'Enter' || event.code === 'NumpadEnter') {
+    const isEnter = event.code === 'Enter' || event.code === 'NumpadEnter';
+    if (index >= queue.length) {
+      // The round is over and the dialog was closed: Enter starts the next round.
+      if (isEnter) restart();
+      return isEnter;
+    }
+    if (event.code === 'Space' || isEnter) {
       submit();
       return true;
     }

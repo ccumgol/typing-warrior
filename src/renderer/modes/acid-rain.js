@@ -271,7 +271,8 @@ export function createAcidRainMode(ctx) {
       extraStats: stageStats(),
       actions: [
         next ? { label: t('acid.nextLevel', { level: next }), primary: true, onClick: () => { selectLevel(next); start(); } } : { label: t('action.retry'), primary: true, onClick: start },
-        { label: t('action.retry'), onClick: start },
+        // The last level has no next one, so the second button closes instead of repeating 다시 하기.
+        next ? { label: t('action.retry'), onClick: start } : { label: t('action.close'), onClick: () => {} },
       ],
     });
   }
