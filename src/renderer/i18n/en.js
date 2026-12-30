@@ -163,7 +163,6 @@ export const EN = Object.freeze({
 
   // Long texts
   'mode.longtext': 'Long texts',
-  'long.psalms': '📖 Psalms ({translation})',
   'long.chapter': 'Psalm {chapter}',
   'long.progress': '{piece} · line {line}/{total}',
   'long.desc': 'Enter for the next line · your place is saved automatically',

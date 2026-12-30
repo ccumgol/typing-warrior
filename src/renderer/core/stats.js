@@ -23,9 +23,6 @@ export function accuracy(stats) {
   return Math.max(0, Math.round(((stats.strokes - stats.errors) / stats.strokes) * 1000) / 10);
 }
 
-/** English WPM convention: five strokes = one word. */
-export const wordsPerMinute = (stats, now = Date.now()) => Math.round(strokesPerMinute(stats, now) / 5);
-
 export function formatTime(ms) {
   const totalSeconds = Math.floor(ms / 1000);
   const minutes = String(Math.floor(totalSeconds / 60)).padStart(2, '0');

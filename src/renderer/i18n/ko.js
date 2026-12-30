@@ -163,7 +163,6 @@ export const KO = Object.freeze({
 
   // 긴 글
   'mode.longtext': '긴 글',
-  'long.psalms': '📖 시편 ({translation})',
   'long.chapter': '시편 {chapter}편',
   'long.progress': '{piece} {line}/{total}줄',
   'long.desc': 'Enter로 다음 줄 · 어디까지 쳤는지 자동으로 저장돼요',

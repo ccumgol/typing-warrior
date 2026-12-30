@@ -12,6 +12,7 @@
 - 긴 글 기본값을 `bible-ko`로 맞춤 (없어진 옛 `psalms` id가 남아 있었음)
 - 단어 연습의 '닫기'가 닫지 않고 새 판을 시작하던 문제 수정 — 이제 닫으면 끝난 판이 남고, Enter로 다음 판을 시작합니다
 - 단어블록게임 마지막 단계를 깨면 '다시 하기' 버튼이 두 개 나오던 문제 수정
+- 쓰이지 않던 코드 정리 (`escapeHtml`, `wordsPerMinute`, 옛 시편 전용 문구 `long.psalms`)
 - **공식 홈페이지**: https://ccumgol.net/typing-warrior (영문 /en/typing-warrior/). 웹에서 바로 한 줄 쳐 보는 연습 칸, [지원·FAQ](https://ccumgol.net/typing-warrior/support/), [개인정보 처리방침](https://ccumgol.net/typing-warrior/privacy/). 스토어의 마케팅·지원·개인정보 URL을 이 주소로 바꿈
 - **iPad 앱**(`ios/`, 하드웨어 키보드로 연습): 같은 화면 코드, iOS 키체인·공유 시트, 키보드 미연결 안내, F키 대신 버튼 안내
 - `npm run serve:lan`: 같은 와이파이의 기기에서 미리보기

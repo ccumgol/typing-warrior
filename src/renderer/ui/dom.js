@@ -1,8 +1,5 @@
 // Small DOM helpers.
 
-const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-export const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (c) => ESCAPES[c]);
-
 /** Create an element: el('div', { class: 'x', onclick: fn }, 'text', child) */
 export function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
