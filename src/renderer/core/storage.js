@@ -1,6 +1,7 @@
 // Persists settings and practice records in localStorage, validating what it reads back.
 // Records belong to the active profile (core/profiles.js); app-wide settings are shared by all profiles.
 import { loadProfiles, recordsKey, PROFILE_KEYS } from './profiles.js';
+import { addPractice } from './practice-days.js';
 
 const SETTINGS_KEY = 'tw.settings.v1';
 const MAX_HISTORY = 200;
@@ -21,8 +22,8 @@ export const DEFAULT_SETTINGS = Object.freeze({
   shortcutPlatform: null,
   acidMode: 'endless', // 단어블록게임: endless | stage
   acidCleared: 0, // highest 단어블록게임 stage level cleared
-  longTextProgress: {}, // 긴 글: { psalms: { chapter, verse }, 'psalms-kjv': … }
-  longTextId: 'psalms', // 긴 글: last text practiced
+  longTextProgress: {}, // 긴 글: { 'bible-ko': { chapter, verse }, jindallae: … }
+  longTextId: 'bible-ko', // 긴 글: last text practiced (PROFILE_DEFAULTS has the same value)
   completedStages: [],
 });
 
@@ -89,15 +90,19 @@ export function loadRecords(profileId = loadProfiles().activeId) {
 
 /**
  * Store a finished session. Returns { records, isBest }.
+ * Only the newest MAX_HISTORY records are kept, so the session also goes into the day summary
+ * (core/practice-days.js), which the streak and the total practice time are counted from.
  * @param {{mode:string, label:string, score:number, accuracy:number, ms:number}} entry
  */
 export function addRecord(entry) {
-  const records = loadRecords();
+  const profileId = loadProfiles().activeId;
+  const records = loadRecords(profileId);
   const record = Object.freeze({ ...entry, at: Date.now() });
   const previousBest = records
     .filter((r) => r.mode === entry.mode)
     .reduce((best, r) => Math.max(best, r.score), 0);
   const next = [record, ...records].slice(0, MAX_HISTORY);
-  writeJson(recordsKey(loadProfiles().activeId), next);
+  writeJson(recordsKey(profileId), next);
+  addPractice(profileId, records, record); // before this record: it is counted here, not twice
   return { records: next, isBest: entry.score > previousBest };
 }

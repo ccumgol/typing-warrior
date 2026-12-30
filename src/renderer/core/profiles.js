@@ -1,5 +1,6 @@
 // 사용자(프로필): 한 컴퓨터에서 여러 사람이 각자 기록과 진행 상황을 따로 갖습니다. 모두 이 컴퓨터의 localStorage에만 저장합니다.
 // 앱 설정(테마, 효과음 등)은 함께 쓰고, PROFILE_KEYS에 있는 값만 사용자마다 따로 저장합니다.
+import { clearDays } from './practice-days.js';
 
 const PROFILES_KEY = 'tw.profiles.v1';
 const LEGACY_RECORDS_KEY = 'tw.records.v1';
@@ -128,6 +129,7 @@ export function renameProfile(id, name) {
 export function resetProfile(id) {
   write(recordsKey(id), []);
   write(dataKey(id), PROFILE_DEFAULTS);
+  clearDays(id);
 }
 
 /** Removes a profile and its data. The last profile cannot be removed. */
@@ -141,5 +143,6 @@ export function removeProfile(id) {
   } catch (error) {
     console.warn('Could not remove profile data.', error);
   }
+  clearDays(id);
   return saveProfiles({ activeId: state.activeId === id ? profiles[0].id : state.activeId, profiles });
 }
