@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  개인정보 매니페스트. 이 앱은 아무것도 수집하지 않고, 추적하지 않으며, 외부 SDK를 쓰지 않습니다.
+  연습 기록은 이 기기 안에만(localStorage·IndexedDB), 성경 API 키는 키체인에만 저장합니다.
+  애플이 "사유를 밝혀야 하는 API"(파일 시각, UserDefaults, 디스크 여유 공간, 부팅 시각,
+  활성 키보드)는 쓰지 않으므로 NSPrivacyAccessedAPITypes는 비어 있습니다.
+  이 파일은 ios/TypingWarrior/ 안에 있으면 Xcode가 자동으로 앱에 넣습니다
+  (프로젝트가 PBXFileSystemSynchronizedRootGroup을 씁니다).
+-->
+<plist version="1.0">
+<dict>
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array/>
+</dict>
+</plist>
