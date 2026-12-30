@@ -161,3 +161,17 @@
 .api-list { display: flex; flex-direction: column; gap: 4px; }
 .api-list h4 { margin: 10px 0 2px; }
 .api-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+
+/* 유령 대결: 내 최고 기록이 달리는 자리와 지금 나의 자리 */
+.pace-bar { display: flex; align-items: center; gap: 10px; width: min(760px, 100%); margin: 2px auto 0; font-size: 12px; }
+.pace-track {
+  position: relative; flex: 1; height: 6px; border-radius: 999px;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.pace-me, .pace-ghost {
+  position: absolute; top: 50%; transform: translate(-50%, -50%); font-size: 15px; line-height: 1;
+  transition: left 0.2s linear;
+}
+.pace-ghost { opacity: 0.65; }
+.pace-label { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pace-bar.ahead .pace-label { color: var(--good, var(--accent)); }

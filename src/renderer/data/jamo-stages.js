@@ -10,7 +10,8 @@ export const KO_STAGES = Object.freeze([
   stage('ko-double', 'ㅃㅉㄸㄲㅆ'),
   stage('ko-shift-vowel', 'ㅒㅖ'),
   stage('ko-compound', 'ㅘㅙㅚㅝㅞㅟㅢ'),
-  stage('ko-number', '1234567890.,?!'),
+  stage('ko-number', '1234567890'),
+  stage('ko-symbol', ".,?!'\":;-_=+/\\()[]{}<>@#$%&*"),
 ]);
 
 export const EN_STAGES = Object.freeze([
@@ -19,7 +20,7 @@ export const EN_STAGES = Object.freeze([
   stage('en-bottom', 'zxcvbnm,./'),
   stage('en-shift', 'ASDFGHJKLQWERTYUIOPZXCVBNM'),
   stage('en-number', '1234567890'),
-  stage('en-symbol', '!@#$%^&*()-=[]\'"?'),
+  stage('en-symbol', '!@#$%^&*()-_=+[]{}\\|;:\'",.<>/?~'),
 ]);
 
 export const ITEMS_PER_STAGE = 30;

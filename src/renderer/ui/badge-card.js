@@ -39,27 +39,3 @@ export function drawBadgeCard({ badge, name, date = new Date() }) {
   g.fillText(`⌨️ Typing Warrior · ${REPO_URL.replace('https://', '')}`, WIDTH / 2, 560);
   return canvas;
 }
-
-/** Save the card as a PNG file (the desktop app asks where to save it; the iPad app opens the share sheet). */
-export function saveBadgeCard(card, fileName) {
-  if (window.desktop?.shareImage) {
-    window.desktop.shareImage(card.toDataURL('image/png'), `${fileName}.png`).catch((error) => console.warn('Could not share the badge card.', error));
-    return;
-  }
-  const a = document.createElement('a');
-  a.href = card.toDataURL('image/png');
-  a.download = `${fileName}.png`;
-  a.click();
-}
-
-/** Copy the card to the clipboard. Returns true when it worked. */
-export async function copyBadgeCard(card) {
-  try {
-    const blob = await new Promise((resolve) => card.toBlob(resolve, 'image/png'));
-    await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-    return true;
-  } catch (error) {
-    console.warn('Could not copy the badge card.', error);
-    return false;
-  }
-}

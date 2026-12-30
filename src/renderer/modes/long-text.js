@@ -14,6 +14,12 @@ import { getBible } from '../core/bible-source.js';
 import { clearUserBible } from '../core/bible-store.js';
 import { REPO_URL } from '../version.js';
 import { openApiBibleDialog } from '../ui/api-bible-dialog.js';
+import { openCardDialog } from '../ui/card-dialog.js';
+import { drawPoemFrame } from '../ui/poem-frame.js';
+import { loadProfiles } from '../core/profiles.js';
+import { createPaceBar } from '../ui/pace-bar.js';
+import { bestScore } from '../core/storage.js';
+import { strokeCount } from '../core/hangul.js';
 import { reportView } from '../core/api-bible.js';
 
 const SAMPLES_URL = `${REPO_URL}/blob/main/docs/samples`;
@@ -47,6 +53,7 @@ export function createLongTextMode(ctx) {
     },
     onBibleChanged: refreshBible,
   });
+  const pace = createPaceBar();
   const title = el('h2', { class: 'long-title' }, t('long.loading'));
   const previous = el('div', { class: 'long-context' });
   const current = el('div', { class: 'sentence-target' });
@@ -55,7 +62,7 @@ export function createLongTextMode(ctx) {
   const notice = el('div', { class: 'bible-notice' }); // copyright notice of a Bible from API.Bible
   ctx.root.replaceChildren(
     el('section', { class: 'mode sentences long-text' }, toolbar, actions, tools.input,
-      el('div', { class: 'practice-area' }, help, title, previous, current, input, upcoming, el('div', { class: 'practice-desc' }, t('long.desc')), notice)),
+      el('div', { class: 'practice-area' }, help, title, previous, current, input, upcoming, pace.el, el('div', { class: 'practice-desc' }, t('long.desc')), notice)),
   );
 
   const pieces = () => text.pieces;
@@ -80,12 +87,23 @@ export function createLongTextMode(ctx) {
     ctx.updateSettings({ longTextProgress: progress, longTextId: text.id });
   }
 
+  // 유령 대결: 이 자리에서 끝까지 남은 글자 수와, 이 글의 내 최고 타수.
+  // 읽던 자리에서 이어 할 때도 맞도록 '남은 줄'로만 셉니다.
+  let paceBest = 0;
+  let paceTotal = 0;
+
+  function startPace() {
+    paceBest = bestScore(`longtext-${text.id}`);
+    paceTotal = lines().slice(line).reduce((sum, one) => sum + strokeCount(one), 0);
+  }
+
   /** Pick up where this text was left off. */
   function resume() {
     const saved = ctx.settings().longTextProgress[text.id];
     piece = Math.min(saved?.chapter || 1, pieces().length);
     line = Math.min(saved?.verse || 0, lines().length - 1);
     session.reset();
+    startPace();
     load();
   }
 
@@ -138,6 +156,7 @@ export function createLongTextMode(ctx) {
     line = 0;
     session.reset();
     saveProgress();
+    startPace();
     load();
   }
 
@@ -212,8 +231,28 @@ export function createLongTextMode(ctx) {
   }
 
   const tick = () => {
-    if (text) ctx.status(statusFrom(session.snapshot(), t('long.progress', { piece: pieceName(), line: line + 1, total: lines().length })));
+    if (!text) return;
+    const snap = session.snapshot();
+    ctx.status(statusFrom(snap, t('long.progress', { piece: pieceName(), line: line + 1, total: lines().length })));
+    pace.update({ best: paceBest, strokes: snap.strokes, ms: snap.ms, total: paceTotal });
   };
+
+  /** The finished poem as a frame the user can keep or send. Bible chapters do not get one. */
+  function openFrame(number, name) {
+    const { activeId, profiles } = loadProfiles();
+    openCardDialog({
+      title: t('long.frame'),
+      canvas: drawPoemFrame({
+        lines: pieces()[number - 1].lines,
+        piece: name,
+        title: text.workTitle?.() ?? '',
+        author: text.author?.() ?? '',
+        name: profiles.find((p) => p.id === activeId)?.name ?? '',
+      }),
+      fileName: `typing-warrior-${text.id}-${number}`,
+      toast: ctx.toast,
+    });
+  }
 
   function finishPiece() {
     const finished = piece;
@@ -229,8 +268,9 @@ export function createLongTextMode(ctx) {
       snap: session.snapshot(),
       actions: [
         { label: t('long.next', { piece: pieceName() }), primary: true, onClick: () => openPiece(piece) },
+        !text.bible && { label: t('long.frame'), onClick: () => openFrame(finished, finishedName) },
         { label: t('action.retry'), onClick: () => openPiece(finished) },
-      ],
+      ].filter(Boolean),
     });
   }
 

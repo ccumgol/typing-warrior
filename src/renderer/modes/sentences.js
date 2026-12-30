@@ -10,6 +10,9 @@ import { t } from '../core/i18n.js';
 import { createSession, statusFrom, finishSession } from './session.js';
 import { loadMemoryVerses, DEFAULT_NAMES } from '../core/memory-verses.js';
 import { verseOfDayIndex } from '../core/verse-of-day.js';
+import { createPaceBar } from '../ui/pace-bar.js';
+import { bestScore } from '../core/storage.js';
+import { strokeCount } from '../core/hangul.js';
 
 const SENTENCES_PER_ROUND = 5;
 const today = (lang) => ({
@@ -60,13 +63,17 @@ export function createSentencesMode(ctx, options = {}) {
   const loadedNames = {};
   const translationName = (language) => loadedNames[language] ?? DEFAULT_NAMES[language];
 
+  let best = 0; // 유령이 달리는 속도: 이 글감의 내 최고 타수
+  let totalStrokes = 0;
+
+  const pace = createPaceBar();
   const toolbar = el('div', { class: 'mode-toolbar' });
   const sourceLine = el('div', { class: 'sentence-source' });
   const line = el('div', { class: 'sentence-target' });
   const input = el('div', { class: 'typed-box sentence-typed', 'data-placeholder': t('typed.placeholder') });
   const next = el('div', { class: 'sentence-next' });
   ctx.root.replaceChildren(
-    el('section', { class: 'mode sentences' }, toolbar, el('div', { class: 'practice-area' }, sourceLine, line, input, next, el('div', { class: 'practice-desc' }, t('sentences.desc')))),
+    el('section', { class: 'mode sentences' }, toolbar, el('div', { class: 'practice-area' }, sourceLine, line, input, next, pace.el, el('div', { class: 'practice-desc' }, t('sentences.desc')))),
   );
 
   async function restart(nextSource = source) {
@@ -77,6 +84,8 @@ export function createSentencesMode(ctx, options = {}) {
     if (!alive || mine !== request) return;
     queue = sourceOf(source).ordered ? items.slice(0, SENTENCES_PER_ROUND) : shuffle(items).slice(0, SENTENCES_PER_ROUND);
     index = 0;
+    best = bestScore(`sentences-${source}`);
+    totalStrokes = queue.reduce((sum, item) => sum + strokeCount(item.text), 0);
     session.reset();
     load();
   }
@@ -106,7 +115,11 @@ export function createSentencesMode(ctx, options = {}) {
     tick();
   }
 
-  const tick = () => ctx.status(statusFrom(session.snapshot(), t('sentences.progress', { index, total: queue.length })));
+  function tick() {
+    const snap = session.snapshot();
+    ctx.status(statusFrom(snap, t('sentences.progress', { index, total: queue.length })));
+    pace.update({ best, strokes: snap.strokes, ms: snap.ms, total: totalStrokes });
+  }
 
   function submit() {
     if (typed.length === 0) return;

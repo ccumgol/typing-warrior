@@ -188,6 +188,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .pill.danger { color: var(--bad); border-color: var(--bad); }
 
+/* Card window: the weekly summary card and the finished-poem frame */
+.card-modal { width: min(760px, calc(100vw - 32px)); max-height: 88vh; overflow: auto; }
+/* A long poem makes a tall card: show it whole, scaled down, rather than letting it run off the window. */
+.card-preview { display: block; width: 100%; height: auto; max-height: 58vh; object-fit: contain; margin: 14px 0 4px; border-radius: 12px; }
+
 /* Sub-menu: the items of the chosen main menu (e.g. 타자연습 → 자리 연습, 단어 …) */
 .sub-nav {
   display: flex; gap: 4px; padding: 6px 14px; overflow-x: auto; scrollbar-width: none;

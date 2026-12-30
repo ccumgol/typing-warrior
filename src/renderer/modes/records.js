@@ -2,16 +2,21 @@
 import { loadRecords } from '../core/storage.js';
 import { ensureDays, streakDays, totalMs, totalCount, todayMs } from '../core/practice-days.js';
 import { loadProfiles, loadProfileData, resetProfile } from '../core/profiles.js';
+import { openBackupDialog } from '../ui/backup-dialog.js';
+import { openCardDialog } from '../ui/card-dialog.js';
+import { drawWeekCard } from '../ui/week-card.js';
+import { weekSummary } from '../core/week-summary.js';
 import { earnedBadges, chapterProgress } from '../core/badges.js';
 import { formatTime } from '../core/stats.js';
 import { el, pills } from '../ui/dom.js';
-import { drawBadgeCard, saveBadgeCard, copyBadgeCard } from '../ui/badge-card.js';
+import { drawBadgeCard } from '../ui/badge-card.js';
+import { saveCard, copyCard } from '../ui/card-image.js';
 import { t, getUiLang } from '../core/i18n.js';
 
 // Record modes in display order; names come from the UI dictionary (rec.<mode>).
 const MODES = Object.freeze([
   'jamo-ko', 'jamo-en', 'words-ko', 'words-en', 'sentences-quotes', 'sentences-today', 'sentences-today-en', 'sentences-topic', 'sentences-bible', 'sentences-bible-en', 'sentences-english', 'longtext-psalms', 'longtext-psalms-kjv',
-  'acid-rain', 'acid-stage', 'shooter', 'shortcuts-mac', 'shortcuts-win',
+  'acid-rain', 'acid-stage', 'shooter', 'puzzle', 'shortcuts-mac', 'shortcuts-win',
 ]);
 const RANK_SIZE = 5;
 
@@ -28,12 +33,28 @@ function modeName(mode, records) {
 const modesIn = (records) => [...MODES, ...[...new Set(records.map((r) => r.mode))].filter((m) => !MODES.includes(m) && m.startsWith('longtext-'))];
 const bestOf = (records, mode) => records.filter((r) => r.mode === mode).reduce((best, r) => Math.max(best, r.score), -Infinity);
 
+/** Shows the last seven days as a card the user can save or send to a friend. */
+function openWeekCard(ctx, records, days) {
+  const { activeId, profiles } = loadProfiles();
+  const name = profiles.find((p) => p.id === activeId)?.name ?? '';
+  const summary = weekSummary(days, records);
+  openCardDialog({
+    title: t('rec.weekCard'),
+    canvas: drawWeekCard({ summary, name }),
+    fileName: `typing-warrior-week-${summary.to}`,
+    note: summary.count > 0 ? null : t('week.empty'),
+    toast: ctx.toast,
+  });
+}
+
 /** `days` is the day summary: it outlives the record list, so the streak and totals stay right. */
-function myRecords(records, days) {
+function myRecords(ctx, records, days) {
   const best = modesIn(records).map((mode) => ({ mode, best: bestOf(records, mode), count: records.filter((r) => r.mode === mode).length })).filter((b) => b.count > 0);
   const card = (value, label) => el('div', { class: 'record-card' }, el('b', {}, value), el('span', {}, label));
   return [
     el('div', { class: 'record-cards' }, card(t('rec.days', { count: streakDays(days) }), t('rec.streak')), card(formatTime(todayMs(days)), t('rec.today')), card(formatTime(totalMs(days)), t('rec.total')), card(totalCount(days), t('rec.count'))),
+    el('div', { class: 'profile-row' },
+      el('button', { class: 'pill', type: 'button', tabindex: '-1', onclick: () => openWeekCard(ctx, records, days) }, t('rec.weekCard'))),
     el('h3', {}, t('rec.best')),
     best.length
       ? el('table', { class: 'record-table' }, el('tbody', {}, best.map((b) => el('tr', {}, el('td', {}, modeName(b.mode, records)), el('td', {}, b.best.toLocaleString()), el('td', {}, t('rec.times', { count: b.count }))))))
@@ -80,8 +101,8 @@ function badges(ctx) {
     el('b', {}, badge.title),
     el('span', { class: 'muted' }, badge.detail),
     el('div', { class: 'badge-actions' },
-      el('button', { class: 'pill', type: 'button', onclick: () => saveBadgeCard(drawBadgeCard({ badge, name }), `typing-warrior-${badge.id}`) }, t('badge.save')),
-      el('button', { class: 'pill', type: 'button', onclick: async () => ctx.toast(t(await copyBadgeCard(drawBadgeCard({ badge, name })) ? 'badge.copied' : 'badge.copyFailed')) }, t('badge.copy')),
+      el('button', { class: 'pill', type: 'button', onclick: () => saveCard(drawBadgeCard({ badge, name }), `typing-warrior-${badge.id}`) }, t('badge.save')),
+      el('button', { class: 'pill', type: 'button', onclick: async () => ctx.toast(t(await copyCard(drawBadgeCard({ badge, name })) ? 'badge.copied' : 'badge.copyFailed')) }, t('badge.copy')),
     ),
   );
   return [
@@ -109,11 +130,12 @@ export function createRecordsMode(ctx) {
     const tabs = [{ value: 'mine', label: t('rec.tabMine') }, { value: 'rank', label: t('rec.tabRank') }, { value: 'badges', label: t('rec.tabBadges') }];
     toolbar.replaceChildren(
       pills(tabs, tab, (value) => { tab = value; render(); }),
+      el('button', { class: 'pill', type: 'button', tabindex: '-1', onclick: () => openBackupDialog(() => ctx.reloadProfile()) }, t('rec.backup')),
       el('button', { class: 'pill danger', type: 'button', tabindex: '-1', onclick: reset }, t('profile.reset')),
     );
     const records = loadRecords();
     const days = ensureDays(loadProfiles().activeId, records);
-    body.replaceChildren(...(tab === 'mine' ? myRecords(records, days) : tab === 'rank' ? ranking() : badges(ctx)));
+    body.replaceChildren(...(tab === 'mine' ? myRecords(ctx, records, days) : tab === 'rank' ? ranking() : badges(ctx)));
     ctx.status({ cpm: '-', accuracy: '-', time: formatTime(totalMs(days)), progress: t('rec.status') });
   }
 

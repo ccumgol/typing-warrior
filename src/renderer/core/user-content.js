@@ -113,6 +113,18 @@ export function addUserText(work) {
   return write(TEXTS_KEY, texts) ? texts : null;
 }
 
+/**
+ * Adds the texts from a backup file, keeping the ones already here. A text the file and this
+ * computer share (same id) is replaced, so bringing the same file in twice changes nothing.
+ * Returns how many of the file's texts were usable.
+ */
+export function mergeUserTexts(works) {
+  const incoming = works.filter(isWork);
+  const byId = new Map([...loadUserTexts(), ...incoming].map((w) => [w.id, w]));
+  write(TEXTS_KEY, [...byId.values()]);
+  return incoming.length;
+}
+
 export function removeUserText(id) {
   const texts = loadUserTexts().filter((w) => w.id !== id);
   write(TEXTS_KEY, texts);

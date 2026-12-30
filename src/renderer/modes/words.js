@@ -6,6 +6,9 @@ import { renderTypingLine } from '../ui/typing-line.js';
 import { sounds } from '../core/sound.js';
 import { t } from '../core/i18n.js';
 import { createSession, statusFrom, finishSession } from './session.js';
+import { createPaceBar } from '../ui/pace-bar.js';
+import { bestScore } from '../core/storage.js';
+import { strokeCount } from '../core/hangul.js';
 
 const WORDS_PER_ROUND = 25;
 const ALL = 'all';
@@ -26,13 +29,16 @@ export function createWordsMode(ctx) {
   let typed = [];
   let target = null;
   let missed = 0;
+  let best = 0; // 유령이 달리는 속도: 이 모드의 내 최고 타수
+  let totalStrokes = 0;
 
+  const pace = createPaceBar();
   const toolbar = el('div', { class: 'mode-toolbar' });
   const current = el('div', { class: 'word-current' });
   const input = el('div', { class: 'typed-box', 'data-placeholder': t('typed.placeholder') });
   const upcoming = el('div', { class: 'word-upcoming' });
   ctx.root.replaceChildren(
-    el('section', { class: 'mode words' }, toolbar, el('div', { class: 'practice-area' }, current, input, upcoming, el('div', { class: 'practice-desc' }, t('words.desc')))),
+    el('section', { class: 'mode words' }, toolbar, el('div', { class: 'practice-area' }, current, input, upcoming, pace.el, el('div', { class: 'practice-desc' }, t('words.desc')))),
   );
 
   function restart(nextSet = setName) {
@@ -42,6 +48,8 @@ export function createWordsMode(ctx) {
     missed = 0;
     typed = [];
     target = createTarget(queue[0]);
+    best = bestScore(`words-${lang}`);
+    totalStrokes = queue.reduce((sum, word) => sum + strokeCount(word), 0);
     session.reset();
     render();
   }
@@ -61,7 +69,11 @@ export function createWordsMode(ctx) {
     tick();
   }
 
-  const tick = () => ctx.status(statusFrom(session.snapshot(), `${index}/${queue.length}`));
+  function tick() {
+    const snap = session.snapshot();
+    ctx.status(statusFrom(snap, `${index}/${queue.length}`));
+    pace.update({ best, strokes: snap.strokes, ms: snap.ms, total: totalStrokes });
+  }
 
   function submit() {
     if (typed.length === 0) return;

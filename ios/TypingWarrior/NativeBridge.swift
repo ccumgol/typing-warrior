@@ -1,5 +1,5 @@
 // Answers the renderer's window.desktop calls (bridge.js): Keychain secrets, the share sheet for
-// badge cards, and whether a hardware keyboard is connected.
+// badge cards and record files, and whether a hardware keyboard is connected.
 import GameController
 import UIKit
 import WebKit
@@ -40,6 +40,12 @@ final class NativeBridge: NSObject, WKScriptMessageHandlerWithReply {
             }
             share(image)
             replyHandler(true, nil)
+        case "share-file":
+            guard let text = body["text"] as? String, let name = body["name"] as? String,
+                  Self.isSafeFileName(name), text.count <= Self.maxFileLength else {
+                return replyHandler(false, nil)
+            }
+            replyHandler(share(text: text, named: name), nil)
         case "keyboard":
             replyHandler(NativeBridge.hasKeyboard, nil)
         default:
@@ -47,16 +53,40 @@ final class NativeBridge: NSObject, WKScriptMessageHandlerWithReply {
         }
     }
 
+    /// A file name the renderer may use: one plain name, no path of its own.
+    static func isSafeFileName(_ name: String) -> Bool {
+        !name.isEmpty && name.count <= 120 && !name.hasPrefix(".")
+            && name.rangeOfCharacter(from: CharacterSet(charactersIn: "/:\\")) == nil
+    }
+
+    static let maxFileLength = 20_000_000
+
     private static func image(fromDataURL dataUrl: String) -> UIImage? {
         guard let comma = dataUrl.firstIndex(of: ","), dataUrl.hasPrefix("data:image/png;base64") else { return nil }
         guard let data = Data(base64Encoded: String(dataUrl[dataUrl.index(after: comma)...])) else { return nil }
         return UIImage(data: data)
     }
 
-    /// Share sheet (Save Image, Files, Messages…); on iPad it must hang off a point on screen.
     private func share(_ image: UIImage) {
+        present([image])
+    }
+
+    /// Writes the text to a temporary file so the share sheet can offer Save to Files, AirDrop and Mail.
+    private func share(text: String, named name: String) -> Bool {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        do {
+            try text.write(to: url, atomically: true, encoding: .utf8)
+        } catch {
+            return false
+        }
+        present([url])
+        return true
+    }
+
+    /// Share sheet (Save Image, Files, Messages…); on iPad it must hang off a point on screen.
+    private func present(_ items: [Any]) {
         guard let webView, let presenter = webView.window?.rootViewController else { return }
-        let sheet = UIActivityViewController(activityItems: [image], applicationActivities: nil)
+        let sheet = UIActivityViewController(activityItems: items, applicationActivities: nil)
         sheet.popoverPresentationController?.sourceView = webView
         sheet.popoverPresentationController?.sourceRect = CGRect(x: webView.bounds.midX, y: webView.bounds.midY, width: 1, height: 1)
         sheet.popoverPresentationController?.permittedArrowDirections = []

@@ -85,6 +85,13 @@ export function addPractice(profileId, records, { at = Date.now(), ms = 0 } = {}
   return Object.freeze(days);
 }
 
+/** Puts a whole day summary in place of a profile's own (bringing in a backup). Malformed days are dropped. */
+export function replaceDays(profileId, days) {
+  const cleaned = clean(days);
+  write(daysKey(profileId), cleaned);
+  return Object.freeze(cleaned);
+}
+
 export function clearDays(profileId) {
   try {
     localStorage.removeItem(daysKey(profileId));

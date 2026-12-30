@@ -88,6 +88,18 @@ export function loadRecords(profileId = loadProfiles().activeId) {
   return Array.isArray(stored) ? stored.filter(isRecord) : [];
 }
 
+/** My best score in one mode, 0 when there is none yet (유령 대결이 이 값으로 달립니다). */
+export function bestScore(mode, profileId = loadProfiles().activeId) {
+  return loadRecords(profileId).reduce((best, r) => (r.mode === mode ? Math.max(best, r.score) : best), 0);
+}
+
+/** Puts a whole record list in place of a profile's own (bringing in a backup). Newest first, capped like addRecord. */
+export function replaceRecords(profileId, records) {
+  const next = [...records].sort((a, b) => b.at - a.at).slice(0, MAX_HISTORY);
+  writeJson(recordsKey(profileId), next);
+  return next;
+}
+
 /**
  * Store a finished session. Returns { records, isBest }.
  * Only the newest MAX_HISTORY records are kept, so the session also goes into the day summary

@@ -27,12 +27,14 @@ function bibleWork(lang, bible) {
 
 const poetry = (work) => ({
   id: work.id, lang: work.lang, numbered: false, pieces: work.pieces,
+  workTitle: () => loc(work.title), author: () => loc(work.author),
   label: () => `📖 ${loc(work.title)}`,
   pieceLabel: (n, piece) => (piece.title ? `${n}. ${piece.title}` : t('long.sonnet', { n })),
 });
 
 const userWork = (work) => ({
   id: work.id, lang: work.lang, numbered: false, pieces: work.pieces, user: true,
+  workTitle: () => work.title, author: () => '',
   label: () => `📄 ${work.title}`,
   pieceLabel: (n, piece) => (piece.title ? `${n}. ${piece.title}` : t('long.userPart', { n })),
 });

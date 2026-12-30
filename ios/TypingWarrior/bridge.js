@@ -12,6 +12,7 @@
     getSecret: (name) => call('secret-get', { name }),
     setSecret: (name, value) => call('secret-set', { name, value }),
     shareImage: (dataUrl, name) => call('share-image', { dataUrl, name }),
+    shareFile: (text, name) => call('share-file', { text, name }), // 기록 옮기기 파일 (core/backup.js)
     hasKeyboard: () => call('keyboard'),
     onKeyboardChange: (callback) => { keyboardListener = callback; },
   });

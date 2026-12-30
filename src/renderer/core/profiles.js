@@ -118,6 +118,20 @@ export function addProfile(name) {
   return id;
 }
 
+/**
+ * Adds a profile keeping the id it arrives with, or updates the one already here.
+ * Used when a backup file is brought in (core/backup.js); everyday code uses addProfile.
+ */
+export function upsertProfile({ id, name, createdAt = Date.now(), setup = false }) {
+  const clean = cleanName(name);
+  if (typeof id !== 'string' || !clean) return false;
+  const state = loadProfiles();
+  const profiles = state.profiles.some((p) => p.id === id)
+    ? state.profiles.map((p) => (p.id === id ? { ...p, name: clean, setup: setup || p.setup === true } : p))
+    : [...state.profiles, { id, name: clean, createdAt, setup }];
+  return saveProfiles({ ...state, profiles });
+}
+
 export function renameProfile(id, name) {
   const clean = cleanName(name);
   if (!clean) return false;

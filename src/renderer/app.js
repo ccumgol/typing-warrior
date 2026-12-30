@@ -15,6 +15,7 @@ import { createSentencesMode } from './modes/sentences.js';
 import { createVersesMode } from './modes/verses.js';
 import { createLongTextMode } from './modes/long-text.js';
 import { createAcidRainMode } from './modes/acid-rain.js';
+import { createVersePuzzleMode } from './modes/verse-puzzle.js';
 import { createShooterMode } from './modes/shooter.js';
 import { createShortcutsMode } from './modes/shortcuts.js';
 import { createRecordsMode } from './modes/records.js';
@@ -29,6 +30,7 @@ const MODES = Object.freeze([
   { id: 'longtext', group: 'practice', create: createLongTextMode, keyboard: true, fixedLang: true },
   { id: 'acid', group: 'games', create: createAcidRainMode, keyboard: false },
   { id: 'shooter', group: 'games', create: createShooterMode, keyboard: false },
+  { id: 'puzzle', group: 'games', create: createVersePuzzleMode, keyboard: false },
   { id: 'shortcuts', group: 'shortcuts', create: createShortcutsMode, keyboard: true, fixedLang: true },
   { id: 'records', group: 'records', create: createRecordsMode, keyboard: false },
   { id: 'about', group: 'about', create: createAboutMode, keyboard: false },
