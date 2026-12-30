@@ -1,11 +1,10 @@
 # STATUS — Typing Warrior
-> 마지막 갱신: 2026-12-30 09:40 · 1.1.0 배포 완료. 1.2.0용 새 기능 5개를 main에 올림(아직 버전은 안 올림).
+> 마지막 갱신: 2026-12-30 10:05 · 1.2.0으로 버전을 올림. 아직 커밋·빌드·제출 전.
 
 ## 진행 중
-- 없음 (작업 트리 깨끗, main 푸시 완료)
+- 1.2.0 내기 — 버전(package.json, version.js)과 CHANGELOG 절 제목까지 올림. 커밋·태그·빌드·스토어 제출이 남음
 
 ## 남은 일 · 보류
-- [ ] 1.2.0 내기 — `package.json`과 `src/renderer/version.js` 버전 올리고 CHANGELOG '다음 버전'을 날짜 절로 바꾸기
 - [ ] App Store Connect 지원·마케팅 URL을 ccumgol.net으로 교체 — **iOS 앱만** 해당, 1.2.0 제출할 때만 바꿀 수 있음
 - [ ] App Store 영어 현지화 등록
 - [ ] Microsoft Store Submission 2 심사 결과 확인

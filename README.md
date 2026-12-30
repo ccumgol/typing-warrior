@@ -41,10 +41,10 @@
 
 | 운영체제 | 파일 | 설치 |
 |---|---|---|
-| macOS (Apple Silicon: M1 이후) | `Typing-Warrior-1.1.0-mac-arm64.dmg` | 열어서 앱을 '응용 프로그램' 폴더로 끌어 놓습니다 |
-| macOS (인텔) | `Typing-Warrior-1.1.0-mac-intel.dmg` | 위와 같습니다 |
-| Windows 10/11 (64비트) | `Typing-Warrior-1.1.0-win-x64-setup.exe` | 실행해서 설치합니다. 바탕화면과 시작 메뉴에 아이콘이 생깁니다. 지울 때는 '설정 → 앱'에서 제거합니다 |
-| Windows (설치 없이) | `Typing-Warrior-1.1.0-win-x64.zip` | 압축을 풀고 폴더 안의 `Typing Warrior.exe`를 실행합니다 |
+| macOS (Apple Silicon: M1 이후) | `Typing-Warrior-1.2.0-mac-arm64.dmg` | 열어서 앱을 '응용 프로그램' 폴더로 끌어 놓습니다 |
+| macOS (인텔) | `Typing-Warrior-1.2.0-mac-intel.dmg` | 위와 같습니다 |
+| Windows 10/11 (64비트) | `Typing-Warrior-1.2.0-win-x64-setup.exe` | 실행해서 설치합니다. 바탕화면과 시작 메뉴에 아이콘이 생깁니다. 지울 때는 '설정 → 앱'에서 제거합니다 |
+| Windows (설치 없이) | `Typing-Warrior-1.2.0-win-x64.zip` | 압축을 풀고 폴더 안의 `Typing Warrior.exe`를 실행합니다 |
 
 **맥 버전은 Apple 공증을 받아** 경고 없이 바로 열립니다.
 
