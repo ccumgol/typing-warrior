@@ -41,17 +41,17 @@ Mac App Store(App Store Connect)와 Microsoft Store(Partner Center)에 등록할
 | 항목 | 어디에서 | 상태 |
 |---|---|---|
 | 개인정보 처리방침 URL | App Store Connect → **앱이 수집하는 개인정보** → 개인정보 처리방침 **편집** | ✅ 홈페이지 주소로 저장함 |
-| 지원 URL · 마케팅 URL (iOS) | 버전 정보 (1.1.0) | 🔒 승인된 버전이라 잠김 → **1.2.0 제출 때** |
+| 지원 URL · 마케팅 URL (iOS) | 버전 정보 (1.1.0) | 🔒 승인된 버전이라 잠김 → **다음 버전(1.2.1) 제출 때** |
 | 지원 URL · 마케팅 URL (macOS) | 버전 정보 (1.1.0) | ✅ 이미 새 주소로 들어가 있음(2026-11-11 확인) |
 | 지원·홈페이지·개인정보 주소 | Microsoft Store (Partner Center) → 제품 업데이트 → **속성** | ✅ 새 주소로 Submission 2 제출함(2026-11-07) — **인증 중** |
 
-> **1.2.0을 제출할 때 잊지 말 것** — **iOS만** 남았습니다. 지원 URL을
+> **1.2.1을 제출할 때 잊지 말 것** — **iOS만** 남았습니다. 지원 URL을
 > `https://ccumgol.net/typing-warrior/support/`, 마케팅 URL을 `https://ccumgol.net/typing-warrior`
 > 로 바꿉니다. iOS에 지금 들어 있는 값은 `github.com/ccumgol/typing-warrior/issues` 와
 > `https://jesusiswith.us` 입니다. **macOS는 두 칸 모두 이미 새 주소입니다**(2026-11-11 확인).
 >
 > 두 칸은 플랫폼마다 따로이고, **출시된 버전에서는 `disabled`로 잠깁니다** — 심사가 끝나도
-> 다시 열리지 않습니다. 새 버전(1.2.0)을 만들어야 열립니다.
+> 다시 열리지 않습니다. 새 버전(1.2.1)을 만들어야 열립니다.
 >
 > **지원 URL과 마케팅 URL은 버전 정보에 있어 버전이 승인되면 잠깁니다.** 반면 개인정보 처리방침 URL은
 > 버전이 아니라 앱 단위라서 언제든 고칠 수 있고, 고친 값은 다음 버전이 출시될 때 적용됩니다.
@@ -144,10 +144,10 @@ Learn Korean and English typing by copying Scripture and poetry line by line: th
 김소월 『진달래꽃』, 윤동주 『하늘과 바람과 별과 시』, 한용운 『님의 침묵』, 셰익스피어 소네트, 에밀리 디킨슨, Amazing Grace 같은 옛 찬송가를 원문 그대로 따라 칩니다. 내 텍스트 파일이나 성경 파일을 불러와 연습할 수도 있습니다.
 
 ■ 차근차근 배우는 타자
-자리 연습(한글 7단계, 영문 6단계), 단어, 문장, 긴 글. 화면 키보드가 다음 키와 손가락을 알려 줍니다. 컴퓨터의 한/영 상태와 상관없이 두벌식 한글을 바로 칠 수 있습니다.
+자리 연습(한글 8단계, 영문 6단계), 단어, 문장, 긴 글. 화면 키보드가 다음 키와 손가락을 알려 줍니다. 컴퓨터의 한/영 상태와 상관없이 두벌식 한글을 바로 칠 수 있습니다.
 
 ■ 지칠 때는 게임으로
-떨어지는 단어를 막는 단어블록게임(레벨 1~20), 다가오는 적을 막는 전선작전게임.
+떨어지는 단어를 막는 단어블록게임(레벨 1~20), 다가오는 적을 막는 전선작전게임, 섞인 어절을 순서대로 쳐서 구절을 되살리는 구절 퍼즐.
 
 ■ 단축키 연습
 맥 기본 단축키를 1~3단계로 익힙니다.
@@ -177,7 +177,7 @@ STEP BY STEP
 Key drills, words, sentences and long texts, with an on-screen keyboard that shows the next key and finger. Korean Hangul works without switching your input source.
 
 GAMES
-Word Blocks (levels 1–20) and Frontline Game, a first-person typing battle.
+Word Blocks (levels 1–20), Frontline Game, a first-person typing battle, and Verse puzzle, where you type shuffled words back into order.
 
 SHORTCUTS
 Learn the basic Mac shortcuts in three levels.
@@ -186,6 +186,60 @@ FOR THE FAMILY
 Each user keeps their own records, reading positions and languages, with a local ranking and badges for finishing a book of the Bible.
 
 Free, no ads. Your records stay on your Mac. Texts are public domain or CC BY-SA; sources are listed on the About page.
+```
+
+### macOS 1.2.1 제출 (2026-12-31 준비)
+
+스토어에는 1.2.0을 내지 않고 1.1.0에서 1.2.1로 바로 올립니다. 그래서 아래 글에는 1.2.0의 새 기능도 함께 들어 있습니다.
+
+올릴 파일: `dist/v1.2.1/mas-universal/Typing Warrior-1.2.1-universal.pkg` (버전·빌드 1.2.1, 유니버설, macOS 11 이상)
+
+1. **Transporter**에 pkg를 끌어다 놓고 **전송**
+2. 처리가 끝나면 **TestFlight** 내부 테스트로 설치해, 스토어 샌드박스에서 확인: 기록 내보내기 → 가져오기, 주간 카드 저장·복사, 시 액자 저장, 1.1.0에서 쓰던 기록이 그대로 있는지
+3. App Store Connect → Typing Warrior → **macOS 앱** 옆 **+** → 버전 `1.2.1`
+4. 한국어·영어 각각 **이 버전의 새로운 기능**에 아래 글, **설명**에 위의 설명 전문을 붙여 넣기 (프로모션 텍스트·키워드·URL·스크린샷은 1.1.0 것이 넘어옴)
+5. **빌드**에서 1.2.1 선택 → 저장 → **심사에 추가** → 제출
+
+**이 버전의 새로운 기능 (한국어)**
+
+```
+구절을 맞추는 새 놀이와 내 최고 기록과의 대결, 기기를 옮겨도 이어지는 기록이 생겼습니다.
+
+■ 새 기능
+• 구절 퍼즐: 섞인 어절을 원래 순서대로 쳐서 구절을 되살리는 게임입니다.
+• 유령 대결: 단어·문장·긴 글 연습에서 내 최고 기록과 나란히 달립니다. 최고 기록이 생긴 뒤부터 나타납니다.
+• 기록 옮기기: 사용자와 기록, 진행 상황을 파일 하나로 내보내고 다른 기기에서 가져옵니다. 서버에 올리지 않습니다.
+• 주간 요약 카드: 최근 7일의 연습을 그림 한 장으로 저장합니다.
+• 시 액자: 시 한 편을 끝까지 치면 전문을 액자처럼 그려 저장할 수 있습니다.
+• 자리 연습에 한글 8단계(기호)를 더했습니다.
+
+■ 고친 것
+• 많이 연습하면 연속 연습일과 전체 연습 시간이 줄어들던 문제를 고쳤습니다.
+• 오래전에 세운 최고 기록이 사라지던 문제를 고쳤습니다.
+• 단어 연습의 '닫기'가 새 판을 시작하던 문제를 고쳤습니다.
+• 단어블록게임 마지막 단계에서 '다시 하기' 버튼이 두 개 나오던 문제를 고쳤습니다.
+• 영어 화면에서 입력칸 안내가 한국어로 나오던 문제를 고쳤습니다.
+```
+
+**What's New in This Version (English)**
+
+```
+A new verse game, races against your own best, and records you can take to another device.
+
+NEW
+• Verse puzzle: type shuffled words back into their original order to restore a verse.
+• Ghost race: run alongside your personal best in Words, Sentences and Long texts. It appears once you have a best record.
+• Move your records: export users, records and progress to a single file and import it on another device. Nothing is uploaded to a server.
+• Weekly card: save your last 7 days of practice as a picture.
+• Poem frame: finish a poem and save the full text as a framed picture.
+• Key Drills: a new Korean step 8 for symbols.
+
+FIXED
+• Practice streaks and total practice time no longer shrink after many sessions.
+• Personal bests set long ago no longer disappear.
+• Close in Words no longer starts a new round.
+• Word Blocks no longer shows two Play again buttons after the last stage.
+• Input hints now appear in English when the display language is English.
 ```
 
 ### 심사 정보
