@@ -1,5 +1,5 @@
 // 기록 화면: 내 기록(연속 연습일, 연습 시간, 모드별 최고 기록, 최근 기록), 이 컴퓨터 사용자 전체 순위, 긴 글 완성 배지.
-import { loadRecords } from '../core/storage.js';
+import { loadRecords, loadBests } from '../core/storage.js';
 import { ensureDays, streakDays, totalMs, totalCount, todayMs } from '../core/practice-days.js';
 import { loadProfiles, loadProfileData, resetProfile } from '../core/profiles.js';
 import { openBackupDialog } from '../ui/backup-dialog.js';
@@ -22,16 +22,15 @@ const RANK_SIZE = 5;
 
 const locale = () => (getUiLang() === 'ko' ? 'ko-KR' : 'en-US');
 
-/** Mode name; long-text works are named from the saved record label. */
-function modeName(mode, records) {
+/** Mode name; long-text works are named from the saved label. */
+function modeName(mode, label) {
   const key = `rec.${mode}`;
   if (t(key) !== key) return t(key);
-  const latest = records.find((r) => r.mode === mode);
-  return t('rec.longtext', { title: (latest?.label || mode).split(' · ')[0].replace(/^📖 /, '') });
+  return t('rec.longtext', { title: (label || mode).split(' · ')[0].replace(/^📖 /, '') });
 }
 
-const modesIn = (records) => [...MODES, ...[...new Set(records.map((r) => r.mode))].filter((m) => !MODES.includes(m) && m.startsWith('longtext-'))];
-const bestOf = (records, mode) => records.filter((r) => r.mode === mode).reduce((best, r) => Math.max(best, r.score), -Infinity);
+/** The modes to list, in display order, out of the ones that were played. */
+const modesIn = (played) => [...MODES.filter((m) => played.includes(m)), ...played.filter((m) => !MODES.includes(m) && m.startsWith('longtext-'))];
 
 /** Shows the last seven days as a card the user can save or send to a friend. */
 function openWeekCard(ctx, records, days) {
@@ -47,9 +46,10 @@ function openWeekCard(ctx, records, days) {
   });
 }
 
-/** `days` is the day summary: it outlives the record list, so the streak and totals stay right. */
+/** `days` and the bests outlive the record list, so the streak, the totals and the best scores stay right. */
 function myRecords(ctx, records, days) {
-  const best = modesIn(records).map((mode) => ({ mode, best: bestOf(records, mode), count: records.filter((r) => r.mode === mode).length })).filter((b) => b.count > 0);
+  const bests = loadBests();
+  const best = modesIn(Object.keys(bests)).map((mode) => ({ mode, ...bests[mode] }));
   const card = (value, label) => el('div', { class: 'record-card' }, el('b', {}, value), el('span', {}, label));
   return [
     el('div', { class: 'record-cards' }, card(t('rec.days', { count: streakDays(days) }), t('rec.streak')), card(formatTime(todayMs(days)), t('rec.today')), card(formatTime(totalMs(days)), t('rec.total')), card(totalCount(days), t('rec.count'))),
@@ -57,7 +57,7 @@ function myRecords(ctx, records, days) {
       el('button', { class: 'pill', type: 'button', tabindex: '-1', onclick: () => openWeekCard(ctx, records, days) }, t('rec.weekCard'))),
     el('h3', {}, t('rec.best')),
     best.length
-      ? el('table', { class: 'record-table' }, el('tbody', {}, best.map((b) => el('tr', {}, el('td', {}, modeName(b.mode, records)), el('td', {}, b.best.toLocaleString()), el('td', {}, t('rec.times', { count: b.count }))))))
+      ? el('table', { class: 'record-table' }, el('tbody', {}, best.map((b) => el('tr', {}, el('td', {}, modeName(b.mode, b.label)), el('td', {}, b.score.toLocaleString()), el('td', {}, t('rec.times', { count: b.count }))))))
       : el('p', { class: 'muted' }, t('rec.empty')),
     el('h3', {}, t('rec.recent')),
     el('table', { class: 'record-table' }, el('tbody', {}, records.slice(0, 15).map((r) =>
@@ -70,16 +70,16 @@ function ranking() {
   const { profiles, activeId } = loadProfiles();
   const people = profiles.map((p) => {
     const records = loadRecords(p.id);
-    return { ...p, records, days: ensureDays(p.id, records) };
+    return { ...p, bests: loadBests(p.id), days: ensureDays(p.id, records) };
   });
-  const all = people.flatMap((p) => p.records);
+  const played = [...new Set(people.flatMap((p) => Object.keys(p.bests)))];
   const nameCell = (p) => el('td', { class: p.id === activeId ? 'rank-me' : '' }, p.name);
   const byTime = [...people].sort((a, b) => totalMs(b.days) - totalMs(a.days));
-  const rows = modesIn(all).map((mode) => {
-    const ranked = people.map((p) => ({ p, score: bestOf(p.records, mode) })).filter((x) => x.score > -Infinity).sort((a, b) => b.score - a.score).slice(0, RANK_SIZE);
-    return ranked.length ? el('tr', {}, el('td', {}, modeName(mode, all)), el('td', {}, ranked.map((x, i) =>
-      el('span', { class: `rank-chip${x.p.id === activeId ? ' rank-me' : ''}` }, `${i + 1}. ${x.p.name} ${x.score.toLocaleString()}`)))) : null;
-  }).filter(Boolean);
+  const rows = modesIn(played).map((mode) => {
+    const ranked = people.filter((p) => p.bests[mode]).map((p) => ({ p, ...p.bests[mode] })).sort((a, b) => b.score - a.score).slice(0, RANK_SIZE);
+    return el('tr', {}, el('td', {}, modeName(mode, ranked[0].label)), el('td', {}, ranked.map((x, i) =>
+      el('span', { class: `rank-chip${x.p.id === activeId ? ' rank-me' : ''}` }, `${i + 1}. ${x.p.name} ${x.score.toLocaleString()}`))));
+  });
   return [
     el('p', { class: 'muted' }, t('rec.rankIntro', { count: people.length })),
     el('h3', {}, t('rec.rankTime')),

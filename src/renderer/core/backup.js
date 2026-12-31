@@ -4,8 +4,9 @@
 // 넣지 않는 것: API 키 같은 비밀 값(core/secrets.js, 키체인에 있습니다), 앱 설정(테마·효과음은 기기마다
 // 다릅니다), 그리고 용량이 큰 성경 전권 파일(core/bible-store.js, IndexedDB).
 import { loadProfiles, loadProfileData, saveProfileData, cleanName, upsertProfile } from './profiles.js';
-import { loadRecords, replaceRecords } from './storage.js';
+import { loadRecords, loadBests, replaceRecords } from './storage.js';
 import { loadDays, replaceDays } from './practice-days.js';
+import { replaceBests } from './best-records.js';
 import { loadUserTexts, mergeUserTexts } from './user-content.js';
 
 const APP = 'typing-warrior';
@@ -32,6 +33,7 @@ export function exportBackup({ appVersion = '' } = {}) {
       setup: p.setup === true,
       data: loadProfileData(p.id),
       records: loadRecords(p.id),
+      bests: loadBests(p.id),
       days: loadDays(p.id),
     })),
     userTexts: loadUserTexts(),
@@ -74,7 +76,9 @@ function importProfile(profile) {
   });
   // Each of these validates again on its own, so a damaged file cannot poison the app.
   saveProfileData(profile.id, profile.data ?? {});
-  replaceRecords(profile.id, Array.isArray(profile.records) ? profile.records.filter(isRecord) : []);
+  const records = Array.isArray(profile.records) ? profile.records.filter(isRecord) : [];
+  replaceRecords(profile.id, records);
+  replaceBests(profile.id, profile.bests, records);
   replaceDays(profile.id, profile.days);
   return true;
 }

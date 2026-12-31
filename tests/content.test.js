@@ -8,6 +8,7 @@ import { verseText } from '../src/renderer/core/bible-source.js';
 import { WORKS as KO_POETRY } from '../src/renderer/data/poetry-ko.js';
 import { WORKS as EN_POETRY } from '../src/renderer/data/poetry-en.js';
 import { ABOUT } from '../src/renderer/data/about.js';
+import { KO_STAGES, EN_STAGES } from '../src/renderer/data/jamo-stages.js';
 import { isTypable } from '../src/renderer/core/keyboard-layout.js';
 
 test('English memory verses are KJV and typable', () => {
@@ -93,4 +94,12 @@ test('the app version shown on the About page matches package.json', async () =>
   const { readFileSync } = await import('node:fs');
   const { APP_VERSION } = await import('../src/renderer/version.js');
   assert.equal(APP_VERSION, JSON.parse(readFileSync(new URL('../package.json', import.meta.url))).version);
+});
+
+test('the About page names the real number of key drill steps and every game', () => {
+  const text = (lang) => ABOUT[lang].features.map((row) => row.join(' ')).join('\n');
+  assert.ok(text('ko').includes(`한글 ${KO_STAGES.length}단계, 영문 ${EN_STAGES.length}단계`));
+  assert.ok(text('en').includes(`${KO_STAGES.length} Korean and ${EN_STAGES.length} English steps`));
+  for (const game of ['단어블록게임', '전선작전게임', '구절 퍼즐']) assert.ok(text('ko').includes(game), game);
+  for (const game of ['Word Blocks', 'Frontline Game', 'Verse puzzle']) assert.ok(text('en').includes(game), game);
 });

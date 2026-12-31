@@ -2,6 +2,7 @@
 // Records belong to the active profile (core/profiles.js); app-wide settings are shared by all profiles.
 import { loadProfiles, recordsKey, PROFILE_KEYS } from './profiles.js';
 import { addPractice } from './practice-days.js';
+import { readBests, addToBests } from './best-records.js';
 
 const SETTINGS_KEY = 'tw.settings.v1';
 const MAX_HISTORY = 200;
@@ -88,10 +89,11 @@ export function loadRecords(profileId = loadProfiles().activeId) {
   return Array.isArray(stored) ? stored.filter(isRecord) : [];
 }
 
+/** Best of every mode, { [mode]: { score, label, count } }: these stay when the session itself leaves the record list. */
+export const loadBests = (profileId = loadProfiles().activeId) => readBests(profileId, loadRecords(profileId));
+
 /** My best score in one mode, 0 when there is none yet (유령 대결이 이 값으로 달립니다). */
-export function bestScore(mode, profileId = loadProfiles().activeId) {
-  return loadRecords(profileId).reduce((best, r) => (r.mode === mode ? Math.max(best, r.score) : best), 0);
-}
+export const bestScore = (mode, profileId = loadProfiles().activeId) => Math.max(0, loadBests(profileId)[mode]?.score ?? 0);
 
 /** Puts a whole record list in place of a profile's own (bringing in a backup). Newest first, capped like addRecord. */
 export function replaceRecords(profileId, records) {
@@ -103,18 +105,18 @@ export function replaceRecords(profileId, records) {
 /**
  * Store a finished session. Returns { records, isBest }.
  * Only the newest MAX_HISTORY records are kept, so the session also goes into the day summary
- * (core/practice-days.js), which the streak and the total practice time are counted from.
+ * (core/practice-days.js: streak and total practice time) and the bests by mode (core/best-records.js).
  * @param {{mode:string, label:string, score:number, accuracy:number, ms:number}} entry
  */
 export function addRecord(entry) {
   const profileId = loadProfiles().activeId;
   const records = loadRecords(profileId);
   const record = Object.freeze({ ...entry, at: Date.now() });
-  const previousBest = records
-    .filter((r) => r.mode === entry.mode)
-    .reduce((best, r) => Math.max(best, r.score), 0);
+  const previousBest = bestScore(entry.mode, profileId);
   const next = [record, ...records].slice(0, MAX_HISTORY);
   writeJson(recordsKey(profileId), next);
-  addPractice(profileId, records, record); // before this record: it is counted here, not twice
+  // Both take the records from before this one: it is counted here, not twice.
+  addPractice(profileId, records, record);
+  addToBests(profileId, records, record);
   return { records: next, isBest: entry.score > previousBest };
 }
