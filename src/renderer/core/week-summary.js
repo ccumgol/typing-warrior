@@ -15,10 +15,15 @@ export function weekKeys(now = Date.now()) {
   return keys;
 }
 
-/** Highest score of a record list inside the window, with the mode it was set in. */
+// Modes whose score is a typing speed (타수). The others save game points, a level or a percentage as their score.
+const SPEED_MODES = /^(jamo|words|sentences|longtext)-|^puzzle$/;
+
+const isSpeed = (record) => SPEED_MODES.test(record.mode) && Number.isFinite(record.score);
+
+/** Highest typing speed of a record list inside the window, with the mode it was set in. */
 function bestIn(records, from) {
   return records
-    .filter((r) => Number.isFinite(r.at) && r.at >= from && Number.isFinite(r.score))
+    .filter((r) => Number.isFinite(r.at) && r.at >= from && isSpeed(r))
     .reduce((best, r) => (r.score > best.score ? { score: r.score, mode: r.mode, label: r.label } : best), { score: 0, mode: null, label: null });
 }
 
@@ -35,7 +40,7 @@ function favouriteIn(records, from) {
 
 /**
  * @param {Record<string, {ms:number, count:number}>} days the day summary
- * @param {Array} records the record list, for the best score of the week
+ * @param {Array} records the record list, for the best typing speed of the week
  * @returns {{ from:string, to:string, days:Array<{day:string, ms:number, count:number}>,
  *             totalMs:number, count:number, practised:number, best:object, favourite:string|null }}
  */

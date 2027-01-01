@@ -6,7 +6,7 @@
 
 - **맥: [Mac App Store에서 받기](https://apps.apple.com/app/id6829546475?platform=mac)** · **Windows: [Microsoft Store에서 받기](https://apps.microsoft.com/detail/9N1907XRG6SQ)** · **iPad: [App Store에서 받기](https://apps.apple.com/app/id6829546475)** · 설치 파일: [Releases](https://github.com/ccumgol/typing-warrior/releases)
 - 앱 홈페이지: <https://ccumgol.net/typing-warrior> · [지원·문의](https://ccumgol.net/typing-warrior/support/) · [개인정보 처리방침](https://ccumgol.net/typing-warrior/privacy/)
-- 버전 **1.1.0** · [바뀐 내용](CHANGELOG.md) · [버그·오타 신고와 개선 제안](https://github.com/ccumgol/typing-warrior/issues)
+- 버전 **1.2.2** · [바뀐 내용](CHANGELOG.md) · [버그·오타 신고와 개선 제안](https://github.com/ccumgol/typing-warrior/issues)
 - 만든 사람: 박기현 · 홈페이지 <https://jesusiswith.us>
 - 무료 프로그램입니다. 도움이 되셨다면 [☕ Buy Me a Coffee](https://buymeacoffee.com/ccumgol)로 응원해 주세요.
 - 프로그램 코드는 [MIT 라이선스](LICENSE)로 공개합니다. 연습 글의 저작권은 아래 [연습 글과 저작권](#연습-글과-저작권)을 보세요.
@@ -210,9 +210,9 @@ GitHub Pages로 이 설명서를 웹 페이지로 보이려면: 리포지토리 
 
 ## English
 
-**Typing Warrior** is a Korean and English typing tutor for macOS and Windows, built around Scripture and literature: the whole Bible (Korean 개역한글 and KJV), the poetry of Kim Sowol, Yun Dong-ju and Han Yong-un, Shakespeare's sonnets, Emily Dickinson and old hymns — typed line by line, with your place saved. Two games, **Word Blocks** and **Frontline Game**, make practice fun.
+**Typing Warrior** is a Korean and English typing tutor for macOS and Windows, built around Scripture and literature: the whole Bible (Korean 개역한글 and KJV), the poetry of Kim Sowol, Yun Dong-ju and Han Yong-un, Shakespeare's sonnets, Emily Dickinson and old hymns — typed line by line, with your place saved. Three games, **Word Blocks**, **Frontline Game** and **Verse Puzzle**, make practice fun.
 
-- Menus: **Typing** (Key Drills, Words, Sentences with the verse of the day and 365 memory verses, Verses by topic, Long texts), **Games** (Word Blocks, Frontline Game), **Shortcuts**, **Records**, **About**.
+- Menus: **Typing** (Key Drills, Words, Sentences with the verse of the day and 365 memory verses, Verses by topic, Long texts), **Games** (Word Blocks, Frontline Game, Verse Puzzle), **Shortcuts**, **Records**, **About**.
 - On first run a welcome window asks for your name, display language and practice language; each user keeps their own languages.
 - Display language and practice language are separate, so you can learn Korean typing with an English interface.
 - Open your own text files or a whole-Bible file (CSV, XML: Zefania/OSIS/OpenSong/Beblia, TXT), or download English and Korean Bibles from API.Bible with your own key.

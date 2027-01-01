@@ -48,6 +48,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 [hidden] { display: none !important; }
 
 .app { display: grid; grid-template-rows: auto auto 1fr auto auto; grid-template-columns: minmax(0, 1fr); height: 100vh; }
+/* Fixed rows: the sub-menu and the keyboard can be hidden, and the rows after them must not move up. */
+.topbar { grid-row: 1; }
+.sub-nav { grid-row: 2; }
+.stage { grid-row: 3; }
+.keyboard-dock { grid-row: 4; }
+.statusbar { grid-row: 5; }
 
 /* Top bar: deliberately slim so the practice area gets the space. */
 .topbar {

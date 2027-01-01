@@ -5,5 +5,8 @@
 <dict>
   <key>ITSAppUsesNonExemptEncryption</key>
   <false/>
+  <!-- Without this the share sheet hides "Save Image" (badge, weekly and poem cards). -->
+  <key>NSPhotoLibraryAddUsageDescription</key>
+  <string>배지·주간 카드·시 액자 그림을 사진 앱에 저장할 때 씁니다. / Used to save your badge, weekly and poem cards to Photos.</string>
 </dict>
 </plist>

@@ -53,6 +53,29 @@ test('the best score of the week comes from this week only', () => {
   assert.equal(summary.favourite, 'words-ko');
 });
 
+test('only typing speeds count as the best, not game points, levels or percentages', () => {
+  const at = daysAgo(1).getTime();
+  const notSpeeds = [
+    { mode: 'acid-rain', label: '단어블록게임', score: 8420, ms: 1000, at },
+    { mode: 'shooter', label: '전선작전게임', score: 15300, ms: 1000, at },
+    { mode: 'acid-stage', label: '단계 20', score: 20, ms: 1000, at },
+    { mode: 'shortcuts-mac', label: '단축키', score: 100, ms: 1000, at },
+  ];
+  const words = { mode: 'words-ko', label: '단어', score: 312, ms: 1000, at };
+
+  const best = weekSummary({}, [...notSpeeds, words], now).best;
+  assert.deepEqual(best, { score: 312, mode: 'words-ko', label: '단어' });
+  assert.equal(weekSummary({}, notSpeeds, now).best.score, 0, '게임만 한 주에는 최고 타수가 없어야 합니다');
+});
+
+test('every mode that saves a typing speed can set the best of the week', () => {
+  const at = daysAgo(1).getTime();
+  for (const mode of ['jamo-ko', 'words-en', 'sentences-today', 'longtext-bible-ko', 'puzzle']) {
+    const { best } = weekSummary({}, [{ mode, label: mode, score: 250, ms: 1000, at }], now);
+    assert.equal(best.score, 250, mode);
+  }
+});
+
 test('a week with nothing in it reports zeros rather than failing', () => {
   const summary = weekSummary({}, [], now);
   assert.equal(summary.totalMs, 0);

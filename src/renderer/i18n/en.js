@@ -275,7 +275,7 @@ export const EN = Object.freeze({
   'week.title': 'A week of practice \u00b7 {name}',
   'week.practised': 'Days practised',
   'week.time': 'Time practised',
-  'week.best': 'Best score',
+  'week.best': 'Best CPM',
   'week.empty': 'No practice this week yet. One round today and it shows up here.',
   'backup.title': 'Move records',
   'backup.intro': 'Save this computer\u2019s records to a single file and bring them to another device. Nothing is uploaded anywhere.',

@@ -8,6 +8,8 @@ import { verseText } from '../src/renderer/core/bible-source.js';
 import { WORKS as KO_POETRY } from '../src/renderer/data/poetry-ko.js';
 import { WORKS as EN_POETRY } from '../src/renderer/data/poetry-en.js';
 import { ABOUT } from '../src/renderer/data/about.js';
+import { KO_QUOTES } from '../src/renderer/data/quotes.js';
+import { PRIVACY_URL } from '../src/renderer/version.js';
 import { KO_STAGES, EN_STAGES } from '../src/renderer/data/jamo-stages.js';
 import { isTypable } from '../src/renderer/core/keyboard-layout.js';
 
@@ -102,4 +104,16 @@ test('the About page names the real number of key drill steps and every game', (
   assert.ok(text('en').includes(`${KO_STAGES.length} Korean and ${EN_STAGES.length} English steps`));
   for (const game of ['단어블록게임', '전선작전게임', '구절 퍼즐']) assert.ok(text('ko').includes(game), game);
   for (const game of ['Word Blocks', 'Frontline Game', 'Verse puzzle']) assert.ok(text('en').includes(game), game);
+});
+
+test('명언 100 really holds 100 different quotes', () => {
+  assert.equal(KO_QUOTES.length, 100);
+  assert.equal(new Set(KO_QUOTES.map((quote) => quote.text)).size, 100);
+});
+
+test('the about page links to the privacy policy in both display languages', () => {
+  for (const lang of ['ko', 'en']) {
+    const urls = ABOUT[lang].creator.map((row) => row.link?.url);
+    assert.ok(urls.includes(PRIVACY_URL), lang);
+  }
 });

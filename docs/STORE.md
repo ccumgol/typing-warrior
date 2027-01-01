@@ -41,15 +41,10 @@ Mac App Store(App Store Connect)와 Microsoft Store(Partner Center)에 등록할
 | 항목 | 어디에서 | 상태 |
 |---|---|---|
 | 개인정보 처리방침 URL | App Store Connect → **앱이 수집하는 개인정보** → 개인정보 처리방침 **편집** | ✅ 홈페이지 주소로 저장함 |
-| 지원 URL · 마케팅 URL (iOS) | 버전 정보 (1.1.0) | 🔒 승인된 버전이라 잠김 → **다음 버전(1.2.1) 제출 때** |
+| 지원 URL · 마케팅 URL (iOS) | 버전 정보 (1.2.1) | ✅ 새 주소로 저장함(2026-12-31, 1.2.1 출시 때 적용) |
 | 지원 URL · 마케팅 URL (macOS) | 버전 정보 (1.1.0) | ✅ 이미 새 주소로 들어가 있음(2026-11-11 확인) |
 | 지원·홈페이지·개인정보 주소 | Microsoft Store (Partner Center) → 제품 업데이트 → **속성** | ✅ 새 주소로 Submission 2 제출함(2026-11-07) — **인증 중** |
 
-> **1.2.1을 제출할 때 잊지 말 것** — **iOS만** 남았습니다. 지원 URL을
-> `https://ccumgol.net/typing-warrior/support/`, 마케팅 URL을 `https://ccumgol.net/typing-warrior`
-> 로 바꿉니다. iOS에 지금 들어 있는 값은 `github.com/ccumgol/typing-warrior/issues` 와
-> `https://jesusiswith.us` 입니다. **macOS는 두 칸 모두 이미 새 주소입니다**(2026-11-11 확인).
->
 > 두 칸은 플랫폼마다 따로이고, **출시된 버전에서는 `disabled`로 잠깁니다** — 심사가 끝나도
 > 다시 열리지 않습니다. 새 버전(1.2.1)을 만들어야 열립니다.
 >
@@ -188,6 +183,84 @@ Each user keeps their own records, reading positions and languages, with a local
 Free, no ads. Your records stay on your Mac. Texts are public domain or CC BY-SA; sources are listed on the About page.
 ```
 
+### 1.2.2 제출 (2027-01-01 준비)
+
+1.2.1은 Mac·iPad에서 심사 대기 중일 때 1.2.2로 바꿉니다. 두 곳은 1.1.0에서 1.2.2로 바로 올라가므로 1.2.0~1.2.1의 새 기능 글을 그대로 쓰고 두 줄을 더합니다. 윈도우는 1.2.1이 공개돼 있어 고친 것만 적습니다.
+
+**올릴 파일**
+- macOS: `dist/v1.2.2/mas-universal/Typing Warrior-1.2.2-universal.pkg` (버전·빌드 1.2.2) → **Transporter**
+- iPad: `dist/v1.2.2-ios/TypingWarrior.xcarchive` (1.2.2, 빌드 1) → `xcodebuild -exportArchive -archivePath dist/v1.2.2-ios/TypingWarrior.xcarchive -exportOptionsPlist ios/ExportOptions.plist -exportPath dist/v1.2.2-ios/export -allowProvisioningUpdates`
+- Windows: GitHub Actions → **MS Store package** (main에 푸시한 뒤 실행)
+
+**App Store Connect (Mac, iPad 각각)**
+1. 새 빌드가 처리될 때까지 1.2.1은 그대로 둡니다.
+2. 1.2.1 심사를 취소(**심사에서 제거**)하고, 버전 칸을 `1.2.2`로 바꿉니다.
+3. **빌드**를 1.2.2로 바꾸고 새로운 기능 글을 아래 것으로 바꾼 뒤 저장 → **심사에 추가** → 제출
+
+**새로운 기능 (한국어, Mac·iPad)**
+
+```
+구절을 맞추는 새 놀이와 내 최고 기록과의 대결, 기기를 옮겨도 이어지는 기록이 생겼습니다.
+
+■ 새 기능
+• 구절 퍼즐: 섞인 어절을 원래 순서대로 쳐서 구절을 되살리는 게임입니다.
+• 유령 대결: 단어·문장·긴 글 연습에서 내 최고 기록과 나란히 달립니다. 최고 기록이 생긴 뒤부터 나타납니다.
+• 기록 옮기기: 사용자와 기록, 진행 상황을 파일 하나로 내보내고 다른 기기에서 가져옵니다. 서버에 올리지 않습니다.
+• 주간 요약 카드: 최근 7일의 연습을 그림 한 장으로 저장합니다.
+• 시 액자: 시 한 편을 끝까지 치면 전문을 액자처럼 그려 저장할 수 있습니다.
+• 자리 연습에 한글 8단계(기호)를 더했습니다.
+
+■ 고친 것
+• 많이 연습하면 연속 연습일과 전체 연습 시간이 줄어들던 문제를 고쳤습니다.
+• 오래전에 세운 최고 기록이 사라지던 문제를 고쳤습니다.
+• 단어 연습의 '닫기'가 새 판을 시작하던 문제를 고쳤습니다.
+• 단어블록게임 마지막 단계에서 '다시 하기' 버튼이 두 개 나오던 문제를 고쳤습니다.
+• 영어 화면에서 입력칸 안내가 한국어로 나오던 문제를 고쳤습니다.
+• 기록과 소개 화면에서 아래 상태 줄이 화면 중간에 붙던 문제를 고쳤습니다.
+• 소개 화면에 개인정보 처리방침 링크를 넣었습니다.
+```
+
+**What's New (English, Mac·iPad)**
+
+```
+A new verse game, races against your own best, and records you can take to another device.
+
+NEW
+• Verse puzzle: type shuffled words back into their original order to restore a verse.
+• Ghost race: run alongside your personal best in Words, Sentences and Long texts. It appears once you have a best record.
+• Move your records: export users, records and progress to a single file and import it on another device. Nothing is uploaded to a server.
+• Weekly card: save your last 7 days of practice as a picture.
+• Poem frame: finish a poem and save the full text as a framed picture.
+• Key Drills: a new Korean step 8 for symbols.
+
+FIXED
+• Practice streaks and total practice time no longer shrink after many sessions.
+• Personal bests set long ago no longer disappear.
+• Close in Words no longer starts a new round.
+• Word Blocks no longer shows two Play again buttons after the last stage.
+• Input hints now appear in English when the display language is English.
+• The status bar stays at the bottom of the Records and About screens.
+• The About screen now links to the privacy policy.
+```
+
+**새로운 기능 (한국어, Windows)**
+
+```
+• 이번 주 카드의 '최고 타수'에 게임 점수가 나오던 문제를 고쳤습니다.
+• 기록과 소개 화면에서 아래 상태 줄이 화면 중간에 붙던 문제를 고쳤습니다.
+• 소개 화면에 개인정보 처리방침 링크를 넣었습니다.
+• '명언 100'에 빠져 있던 명언 하나를 채웠습니다.
+```
+
+**What's New (English, Windows)**
+
+```
+• The weekly card no longer shows a game score as your best typing speed.
+• The status bar stays at the bottom of the Records and About screens.
+• The About screen now links to the privacy policy.
+• Added the missing quote to the 100 Korean quotes.
+```
+
 ### macOS 1.2.1 제출 (2026-12-31 준비)
 
 스토어에는 1.2.0을 내지 않고 1.1.0에서 1.2.1로 바로 올립니다. 그래서 아래 글에는 1.2.0의 새 기능도 함께 들어 있습니다.
@@ -241,6 +314,12 @@ FIXED
 • Word Blocks no longer shows two Play again buttons after the last stage.
 • Input hints now appear in English when the display language is English.
 ```
+
+### iPad(iOS) 1.2.1 제출 (2026-12-31 제출, 빌드 2)
+
+1. 아카이브: `xcodebuild -project ios/TypingWarrior.xcodeproj -scheme TypingWarrior -configuration Release -destination 'generic/platform=iOS' -archivePath dist/v1.2.1-ios/TypingWarrior.xcarchive archive -allowProvisioningUpdates`
+2. 업로드: `xcodebuild -exportArchive -archivePath dist/v1.2.1-ios/TypingWarrior.xcarchive -exportOptionsPlist ios/ExportOptions.plist -exportPath dist/v1.2.1-ios/export -allowProvisioningUpdates` (ExportOptions가 바로 App Store Connect로 올림). 같은 버전에서 다시 올리려면 `CURRENT_PROJECT_VERSION`을 올려야 합니다. 1.2.1은 빌드 1을 올린 뒤, 사진 저장 권한 문구(`NSPhotoLibraryAddUsageDescription`)를 넣은 **빌드 2**로 바꿨습니다(아카이브는 `TypingWarrior-build2.xcarchive`).
+3. App Store Connect → **iOS 앱** 옆 **+** → `1.2.1`. 새로운 기능 글은 위 macOS 1.2.1과 같고, 설명에는 한글 8단계와 구절 퍼즐을 더했습니다. 지원·마케팅 주소는 ccumgol.net으로 바꿨고, 심사 메모의 게임 목록에 Verse puzzle을 넣었습니다(3,991자 / 한도 4,000자).
 
 ### 심사 정보
 - 로그인 필요: **없음** (로그인 정보 칸 체크 해제)
