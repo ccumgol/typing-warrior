@@ -183,7 +183,9 @@ Each user keeps their own records, reading positions and languages, with a local
 Free, no ads. Your records stay on your Mac. Texts are public domain or CC BY-SA; sources are listed on the About page.
 ```
 
-### 1.2.2 제출 (2027-01-01 준비)
+### 1.2.2 제출 (2027-01-01 제출)
+
+세 스토어에 모두 제출했습니다. macOS(빌드 1.2.2)와 iPad(빌드 1)는 1.2.1 심사를 취소하고 낸 것이라 "심사 대기 중"이며 승인되면 자동 출시됩니다. 윈도우는 Submission 4로 "In certification"이고 통과하면 바로 공개됩니다.
 
 1.2.1은 Mac·iPad에서 심사 대기 중일 때 1.2.2로 바꿉니다. 두 곳은 1.1.0에서 1.2.2로 바로 올라가므로 1.2.0~1.2.1의 새 기능 글을 그대로 쓰고 두 줄을 더합니다. 윈도우는 1.2.1이 공개돼 있어 고친 것만 적습니다.
 
